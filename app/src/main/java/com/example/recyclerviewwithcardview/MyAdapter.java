@@ -10,7 +10,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatImageView;
-import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
 public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
@@ -52,6 +51,12 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
 // Получить элемент из источника данных (БД, интернет...)
         // Вынести на экран, используя ViewHolder
         holder.setData(dataSource.getCardData(position));
+        if (position == getItemCount() - 1) {
+            // Добавляем оступ снизу для видимости последнего элемента списка
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) holder.itemView.getLayoutParams();
+            params.bottomMargin = 150; // Отступ снизу экрана в пикселях
+            holder.itemView.setLayoutParams(params);
+        }
         Log.d(TAG, "onBindViewHolder");
     }
 
