@@ -55,17 +55,19 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_add) {
+            int pos = data.size();
             data.addCardData(new CardData("Заголовок " + data.size(),
                     "Описание " + data.size(),
                     R.drawable.img,
                     false));
-            adapter.notifyItemInserted(data.size() - 1);
+            adapter.notifyItemInserted(pos);
             //recyclerView.scrollToPosition(data.size() - 1);
-            recyclerView.smoothScrollToPosition(data.size() - 1);
+            recyclerView.smoothScrollToPosition(pos);
             return true;
         } else if (item.getItemId() == R.id.action_clear) {
+            int oldSize = data.size();
             data.clearCardData();
-            adapter.notifyDataSetChanged();
+            adapter.notifyItemRangeRemoved(0, oldSize);
             return true;
         }
         return super.onOptionsItemSelected(item);
